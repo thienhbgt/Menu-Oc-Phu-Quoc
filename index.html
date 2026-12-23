@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Quán Ốc Phú Quốc</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --surface: #1d1d1d;
+      --surface-2: #262626;
+      --primary: #f59e0b;
+      --text: #f3f4f6;
+      --muted: #a1a1aa;
+      --border: #2e2e2e;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(to bottom, #24180a, var(--bg));
+      text-align: center;
+      padding: 2rem 1rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      color: var(--primary);
+      font-size: 1.85rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    header .sub {
+      color: #fde68a;
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+
+    header .info {
+      color: var(--muted);
+      font-size: 0.88rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(18, 18, 18, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 0.75rem;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #111;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .section-title {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin: 1.3rem 0 0.75rem;
+      padding-left: 0.6rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      height: 155px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .img-wrap img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .card-body {
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .note-box {
+      margin-top: 1.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .note-box strong {
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 1.6rem 1rem 2.4rem;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quán Ốc Phú Quốc</h1>
+    <p class="sub">Ẩm Thực &amp; Du Lịch • Hân Hạnh Được Phục Vụ</p>
+    <p class="info">
+      CS1: 393, 397 Kha Vạn Cân, P. Hiệp Bình Chánh, Thủ Đức •
+      CS2: 99 Ung Văn Khiêm, P. 25, Q. Bình Thạnh •
+      ĐT: 0909.337.466 - 0906.600.461 •
+      Zalo đặt tiệc: 0907.061.461
+    </p>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input id="searchInput" class="search-box" type="text" placeholder="Tìm món, cách chế biến hoặc đồ uống..." />
+      <div id="tabs" class="tabs"></div>
+    </div>
+
+    <div id="menuSections"></div>
+
+    <div class="note-box">
+      <strong>Phụ thu mang đồ bên ngoài vào quán:</strong> Bia 6K/lon • Rượu tùy loại.
+    </div>
+  </main>
+
+  <footer>Menu tham khảo — Chế độ chỉ xem</footer>
+
+  <script>
+    const MENU = [
+      {
+        category: "Ốc & Hải sản",
+        items: [
+          { name: "Ốc len xào dừa", price: "59K", desc: "", img: "./images/oc-len-xao-dua.jpg" },
+          { name: "Nghêu", price: "45K", desc: "Hấp sả – Hấp Thái", img: "./images/ngheu.jpg" },
+          { name: "Khô cá đuối mắm me", price: "65K", desc: "", img: "./images/kho-ca-duoi.jpg" },
+          { name: "Sò huyết sốt chanh dây", price: "45K", desc: "Cháy tỏi – Rang muối – Sốt me – Tái", img: "./images/so-huyet.jpg" },
+          { name: "Ốc bươu", price: "45K", desc: "Hấp tiêu – Hấp sả – Nướng muối", img: "./images/oc-buou.jpg" },
+          { name: "Sò lông – Sò điệp", price: "45K", desc: "Nướng mỡ hành – Hấp sả", img: "./images/so-long-so-diep.jpg" },
+          { name: "Càng ghẹ sốt chanh dây", price: "65K", desc: "Rang muối – Cháy tỏi – Sốt me – Hấp sả – Rang sả tắc", img: "./images/cang-ghe.jpg" },
+          { name: "Ốc hương sốt chanh dây", price: "65K / 69K", desc: "Nướng mọi – Rang muối – Bơ cay – Cháy tỏi – Sả tắc – Sốt phô mai – Sốt trứng muối", img: "./images/oc-huong.jpg" },
+          { name: "Ốc muỗng", price: "55K", desc: "Nướng nước mắm – Hấp sả ớt", img: "./images/oc-muong.jpg" },
+          { name: "Ốc nhung", price: "55K", desc: "Hấp sả – Nướng nước mắm", img: "./images/oc-nhung.jpg" },
+          { name: "Ốc cana", price: "45K", desc: "Rang muối – Hấp sả – Cháy tỏi – Bơ cay", img: "./images/oc-cana.jpg" },
+          { name: "Ốc mỡ sốt chanh dây", price: "55K", desc: "Sốt me – Cháy tỏi – Bơ cay", img: "./images/oc-mo.jpg" },
+          { name: "Ốc móng tay", price: "55K", desc: "Sa tế – Sốt me – Cháy tỏi", img: "./images/oc-mong-tay.jpg" },
+          { name: "Ốc bông sốt chanh dây", price: "45K", desc: "Xào bơ – Cháy tỏi – Rang muối – Sốt phô mai – Trứng muối", img: "./images/oc-bong.jpg" },
+          { name: "Ốc khế", price: "40K – 50K / con", desc: "", img: "./images/oc-khe.jpg" },
+          { name: "Hào", price: "22K – 25K / con", desc: "Mỡ hành – Phô mai – Sống mù tạt", img: "./images/hao.jpg" },
+          { name: "Sò dương", price: "40K – 50K – 100K / con", desc: "Nướng phô mai – Mỡ hành – Nước mắm", img: "./images/so-duong.jpg" },
+          { name: "Sò tộ", price: "30K – 40K – 50K / con", desc: "Nướng phô mai – Mỡ hành – Nước mắm", img: "./images/so-to.jpg" },
+          { name: "Sò điệp Nhật", price: "30K / con", desc: "", img: "./images/so-diep-nhat.jpg" },
+          { name: "Sò mai", price: "35K – 40K / con", desc: "Nướng phô mai – Mỡ hành – Nước mắm", img: "./images/so-mai.jpg" },
+          { name: "Ốc giác", price: "40K – 50K / con", desc: "Nướng muối ớt – Nước mắm", img: "./images/oc-giac.jpg" },
+          { name: "Tu hài", price: "40K – 50K / con", desc: "Nướng mỡ hành – Muối ớt", img: "./images/tu-hai.jpg" },
+          { name: "Ốc tỏi", price: "40K – 50K – 100K / con", desc: "Nướng muối – Nước mắm", img: "./images/oc-toi.jpg" },
+          { name: "Ốc khế, ốc giác", price: "65K / dĩa", desc: "Xào rau muống – Hấp sả ớt", img: "./images/oc-khe-giac-xao.jpg" },
+          { name: "Cá sapa – Cá xòng", price: "85K / con", desc: "Nướng giấy bạc", img: "./images/ca-nuong.jpg" },
+          { name: "Bạch tuộc – Mực", price: "65K / dĩa", desc: "Nướng muối – Xào dưa leo – Hấp sả", img: "./images/bach-tuoc-muc.jpg" },
+          { name: "Răng mực", price: "69K / dĩa", desc: "Xào bơ cay – Trứng muối", img: "./images/rang-muc.jpg" },
+          { name: "Tôm sốt chanh dây", price: "35K / lạng", desc: "Nướng muối ớt – Sốt me – Cháy tỏi", img: "./images/tom-chanh-day.jpg" },
+          { name: "Tôm sốt Thái, sốt trứng muối", price: "45K / lạng", desc: "", img: "./images/tom-thai.jpg" },
+          { name: "Ốc bulot Pháp sốt chanh dây", price: "65K", desc: "Nướng muối ớt – Cháy tỏi – Hấp sả", img: "./images/oc-bulot.jpg" },
+          { name: "Ốc giấy", price: "40K – 50K / con", desc: "Nướng muối ớt – Nướng mỡ hành", img: "./images/oc-giay.jpg" },
+          { name: "Ốc gai sốt chanh dây", price: "55K", desc: "Nướng muối ớt – Rang sả tắc – Hấp sả – Thái", img: "./images/oc-gai.jpg" },
+          { name: "Ốc núi", price: "55K", desc: "Nướng nước mắm – Hấp sả – Hấp tiêu", img: "./images/oc-nui.jpg" },
+          { name: "Bào ngư", price: "28K / con", desc: "Nướng mỡ hành – Nướng muối ớt", img: "./images/bao-ngu.jpg" },
+          { name: "Còi sò điệp", price: "65K / dĩa", desc: "Sốt bơ cay – Sốt trứng muối – Sốt phô mai", img: "./images/coi-so-diep.jpg" }
+        ]
+      },
+      {
+        category: "Món ngon & Đặc sản",
+        items: [
+          { name: "Giò heo giả cầy", price: "160K / thố", desc: "Giò nóng mỗi ngày", img: "./images/gio-heo-gia-cay.jpg" },
+          { name: "Ếch", price: "85K", desc: "Nướng muối ớt – Xào sa tế", img: "./images/ech.jpg" },
+          { name: "Ếch cháy tiêu", price: "89K", desc: "", img: "./images/ech-chay-tieu.jpg" },
+          { name: "Ếch xông đá", price: "89K", desc: "", img: "./images/ech-xong-da.jpg" },
+          { name: "Ếch chiên mắm", price: "85K", desc: "", img: "./images/ech-chien-mam.jpg" },
+          { name: "Sụn gà chiên nước mắm", price: "79K", desc: "", img: "./images/sun-ga.jpg" },
+          { name: "Óc chưng trứng", price: "65K / chén", desc: "", img: "./images/oc-chung-trung.jpg" },
+          { name: "Cá nướng", price: "85K", desc: "", img: "./images/ca-nuong-2.jpg" },
+          { name: "Ốc tủy tiềm tiêu", price: "79K", desc: "", img: "./images/oc-tuy-tiem-tieu.jpg" },
+          { name: "Chân gà nướng muối ớt / hấp hành", price: "17K / cặp", desc: "", img: "./images/chan-ga-cap.jpg" },
+          { name: "Chân gà hấp Thái / hấp sả", price: "59K / thố", desc: "", img: "./images/chan-ga-tho.jpg" },
+          { name: "Chân gà sả tắc", price: "65K", desc: "", img: "./images/chan-ga-sa-tac.jpg" },
+          { name: "Chân gà quái thú", price: "69K", desc: "", img: "./images/chan-ga-quai-thu.jpg" },
+          { name: "Cánh gà chiên mắm", price: "75K", desc: "", img: "./images/canh-ga.jpg" },
+          { name: "Bắp bò ngâm nước mắm", price: "89K", desc: "Bản 189K ở mục Món khác", img: "./images/bap-bo-ngam-mam.jpg" },
+          { name: "Bắp bò ngâm mắm", price: "189K", desc: "", img: "./images/bap-bo-189.jpg" },
+          { name: "Chả giò quán", price: "75K / dĩa", desc: "", img: "./images/cha-gio.jpg" },
+          { name: "Bắp xào tôm", price: "42K", desc: "", img: "./images/bap-xao-tom.jpg" },
+          { name: "Bắp xào tôm bơ", price: "45K", desc: "", img: "./images/bap-xao-tom-bo.jpg" },
+          { name: "Bắp xào trứng muối", price: "45K / 49K", desc: "", img: "./images/bap-xao-trung-muoi.jpg" },
+          { name: "Sà lách trứng cá chuồn", price: "89K", desc: "", img: "./images/sa-lach-ca-chuon.jpg" },
+          { name: "Gỏi bò ngũ sắc", price: "89K", desc: "", img: "./images/goi-bo.jpg" },
+          { name: "Lưỡi vịt Tứ Xuyên", price: "85K", desc: "", img: "./images/luoi-vit.jpg" },
+          { name: "Nụ bí xào bò", price: "75K", desc: "", img: "./images/nu-bi-xao-bo.jpg" }
+        ]
+      },
+      {
+        category: "Rau, Mì, Cơm & Cháo",
+        items: [
+          { name: "Rau muống xào tỏi", price: "35K", desc: "", img: "./images/rau-muong-xao-toi.jpg" },
+          { name: "Đậu bắp xào", price: "35K", desc: "", img: "./images/dau-bap-xao.jpg" },
+          { name: "Rau muống xào ốc giác + khế", price: "65K", desc: "", img: "./images/rau-muong-oc-giac.jpg" },
+          { name: "Bạch tuộc xào dưa leo", price: "65K", desc: "", img: "./images/bach-tuoc-xao-dua-leo.jpg" },
+          { name: "Mực xào dưa leo", price: "65K", desc: "", img: "./images/muc-xao-dua-leo.jpg" },
+          { name: "Bò xào rau muống", price: "59K", desc: "", img: "./images/bo-xao-rau-muong.jpg" },
+          { name: "Mì xào rau muống", price: "45K", desc: "", img: "./images/mi-xao-rau-muong.jpg" },
+          { name: "Mì xào bò", price: "65K", desc: "", img: "./images/mi-xao-bo.jpg" },
+          { name: "Mì xào móng tay", price: "65K", desc: "", img: "./images/mi-xao-mong-tay.jpg" },
+          { name: "Mì xào ốc giác + ốc khế", price: "65K", desc: "", img: "./images/mi-xao-oc.jpg" },
+          { name: "Mì xào tôm mực", price: "69K", desc: "", img: "./images/mi-xao-tom-muc.jpg" },
+          { name: "Cơm chiên trứng", price: "55K", desc: "", img: "./images/com-chien-trung.jpg" },
+          { name: "Cơm chiên Phú Quốc", price: "65K", desc: "", img: "./images/com-chien-phu-quoc.jpg" },
+          { name: "Cơm chiên bò", price: "75K", desc: "", img: "./images/com-chien-bo.jpg" },
+          { name: "Cơm chiên hải sản", price: "75K", desc: "", img: "./images/com-chien-hai-san.jpg" },
+          { name: "Cháo hào", price: "79K / tô", desc: "", img: "./images/chao-hao.jpg" },
+          { name: "Cháo bò", price: "79K / tô", desc: "", img: "./images/chao-bo.jpg" },
+          { name: "Cháo nấm", price: "55K / tô", desc: "", img: "./images/chao-nam.jpg" }
+        ]
+      },
+      {
+        category: "Lẩu & Hầm",
+        items: [
+          { name: "Lẩu cua đồng", price: "139K", desc: "", img: "./images/lau-cua-dong.jpg" },
+          { name: "Lẩu cua đồng hải sản", price: "219K", desc: "", img: "./images/lau-cua-hai-san.jpg" },
+          { name: "Hải sản thêm", price: "79K / dĩa", desc: "Topping lẩu", img: "./images/topping-lau.jpg" },
+          { name: "Mọc thêm / Mai cua thêm / Bò thêm", price: "59K / phần", desc: "Topping lẩu", img: "./images/topping-lau.jpg" },
+          { name: "Mọc + Mai cua thêm", price: "79K / phần", desc: "Topping lẩu", img: "./images/topping-lau.jpg" },
+          { name: "Rau lẩu thêm đầy đủ", price: "49K", desc: "Rau lẻ 20K • Bún/Nước lẩu 15K • Nấm/Đậu hủ 25K", img: "./images/topping-lau.jpg" },
+          { name: "Sườn hầm nấm đông trùng hạ thảo", price: "99K / thố", desc: "", img: "./images/suon-ham.jpg" },
+          { name: "Gà hầm đông trùng hạ thảo", price: "99K / thố", desc: "", img: "./images/ga-ham.jpg" },
+          { name: "Óc heo hầm đông trùng hạ thảo", price: "99K / thố", desc: "", img: "./images/oc-heo-ham.jpg" }
+        ]
+      },
+      {
+        category: "Thức uống",
+        items: [
+          { name: "Bia Carlsberg chai", price: "23K / chai", desc: "Bán chạy", img: "./images/bia-carlsberg.jpg" },
+          { name: "Bia 1664 Blanc chai", price: "23K / chai", desc: "Bán chạy", img: "./images/bia-1664.jpg" },
+          { name: "Bia Tuborg Ice chai", price: "20K / chai", desc: "Bán chạy", img: "./images/bia-tuborg-ice.jpg" },
+          { name: "Bia Tuborg Ice lùn", price: "16K / lon", desc: "Bán chạy", img: "./images/bia-tuborg-lon.jpg" },
+          { name: "Bia Tuborg chai", price: "18K / chai", desc: "Bán chạy", img: "./images/bia-tuborg.jpg" },
+          { name: "Bia Somersby chai", price: "20K / chai", desc: "Bán chạy", img: "./images/bia-somersby.jpg" },
+          { name: "Bia Sài Gòn Lager lon", price: "16K / lon", desc: "", img: "./images/bia-saigon.jpg" },
+          { name: "Bia Tiger nâu lon", price: "20K / lon", desc: "", img: "./images/bia-tiger.jpg" },
+          { name: "Bia Tiger bạc lon", price: "22K / lon", desc: "", img: "./images/bia-tiger-bac.jpg" },
+          { name: "Bia Heineken bạc lon", price: "24K / lon", desc: "", img: "./images/bia-ken.jpg" },
+          { name: "Bia Heineken bạc lon lùn", price: "23K / lon", desc: "", img: "./images/bia-ken-lun.jpg" },
+          { name: "Coca, Pepsi, 7Up, Sting", price: "15K / lon", desc: "", img: "./images/nuoc-ngot.jpg" },
+          { name: "Nước suối", price: "10K / chai", desc: "", img: "./images/nuoc-suoi.jpg" },
+          { name: "Khăn lạnh", price: "3K / cái", desc: "", img: "./images/khan-lanh.jpg" },
+          { name: "Mù tạt", price: "10K / chén", desc: "", img: "./images/mu-tat.jpg" },
+          { name: "Bánh mì", price: "6K / ổ", desc: "", img: "./images/banh-mi.jpg" }
+        ]
+      }
+    ];
+
+    let activeCat = "Tất cả";
+    let query = "";
+
+    const tabsEl = document.getElementById("tabs");
+    const sectionsEl = document.getElementById("menuSections");
+    const searchEl = document.getElementById("searchInput");
+
+    function renderTabs() {
+      const cats = ["Tất cả", ...MENU.map(s => s.category)];
+      tabsEl.innerHTML = cats.map(c =>
+        `<button class="tab-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+
+      tabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const q = query.toLowerCase();
+      const blocks = MENU
+        .filter(sec => activeCat === "Tất cả" || sec.category === activeCat)
+        .map(sec => {
+          const items = sec.items.filter(it =>
+            it.name.toLowerCase().includes(q) ||
+            it.desc.toLowerCase().includes(q) ||
+            it.price.toLowerCase().includes(q)
+          );
+          if (!items.length) return "";
+
+          const cards = items.map(it => `
+            <article class="card">
+              <div class="img-wrap">
+                <span class="img-fallback">Chưa có ảnh: ${it.img.split("/").pop()}</span>
+                <img src="${it.img}" alt="${it.name}" loading="lazy" onerror="this.remove()" />
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <div class="name">${it.name}</div>
+                  <div class="price">${it.price}</div>
+                </div>
+                ${it.desc ? `<p class="desc">${it.desc}</p>` : ""}
+              </div>
+            </article>
+          `).join("");
+
+          return `
+            <section>
+              <h2 class="section-title">${sec.category}</h2>
+              <div class="grid">${cards}</div>
+            </section>
+          `;
+        })
+        .filter(Boolean);
+
+      sectionsEl.innerHTML = blocks.length
+        ? blocks.join("")
+        : `<p class="empty">Không tìm thấy món phù hợp.</p>`;
+    }
+
+    searchEl.addEventListener("input", e => {
+      query = e.target.value.trim();
+      renderMenu();
+    });
+
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
